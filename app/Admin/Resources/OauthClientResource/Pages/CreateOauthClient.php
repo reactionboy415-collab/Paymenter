@@ -10,7 +10,7 @@ use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use Laravel\Passport\ClientRepository;
 use Laravel\Passport\Passport;
-use phpseclib3\Crypt\RSA;
+use phpseclib4\Crypt\RSA;
 
 class CreateOauthClient extends CreateRecord
 {
@@ -24,7 +24,7 @@ class CreateOauthClient extends CreateRecord
         ];
         // Do the encryption keys exist?
         // Read storage/oauth-private.key and storage/oauth-public.key
-        if (!file_exists($publicKey) && !file_exists($privateKey)) {
+        if (!config('passport.private_key') && !config('passport.public_key') && !file_exists($publicKey) && !file_exists($privateKey)) {
             $key = RSA::createKey(4096);
 
             file_put_contents($publicKey, (string) $key->getPublicKey());
